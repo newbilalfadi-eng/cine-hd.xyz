@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Free Movies by Network</title>
+  <meta name="description" content="Browse movies and TV by streaming network on CineHD - Netflix, Prime Video, Disney+ and more.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://cine-hd.xyz/network/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cine-hd.xyz/network/">
+  <meta property="og:title" content="Watch Free Movies by Network">
+  <meta property="og:description" content="Browse movies and TV by streaming network on CineHD - Netflix, Prime Video, Disney+ and more.">
+  <meta property="og:image" content="https://cine-hd.xyz/assets/logo.png">
+  <meta property="og:site_name" content="CineHD">
+  <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="dns-prefetch" href="https://api.themoviedb.org">
+  <link rel="dns-prefetch" href="https://image.tmdb.org">
+  <script src="/config.js"></script>
+</head>
+<body data-page="network-hub">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo" aria-label="CineHD"><img src="/assets/logo.png" alt="CineHD" class="logo-image"></a>
+      <button class="hamburger" type="button" data-hamburger aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu" data-nav-links></ul>
+    </div>
+  </nav>
+  <section class="page-header">
+    <h1 class="page-title" id="page-title">Watch Free Movies by Network</h1>
+    <form class="page-search" data-search-form>
+      <input type="search" name="q" placeholder="Search movies &amp; TV..." autocomplete="off">
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+  </section>
+  <section class="content-section">    <p class="page-info" style="max-width:1400px;margin:0 auto 1rem;color:var(--foreground-secondary,#b3b3b3)">Pick a platform to browse titles available on that network (live from TMDB).</p>
+    <div id="browse-links" class="filter-buttons" style="max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem"></div>  </section>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span data-year></span> CineHD - cine-hd.xyz</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+<script src="/js/direct-link.js" defer></script></body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch32 - Watch</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/redflix-pages.css">
+  <script src="/config.js"></script>
+  <script src="/js/play-ticket.js"></script>
+</head>
+<body data-page="player">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/home" class="logo" aria-label="Watch32">
+        <img src="/assets/logo.svg" alt="Watch32" class="logo-image">
+      </a>
+      <button class="hamburger" type="button" data-hamburger aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu" data-nav-links></ul>
+    </div>
+  </nav>
+
+  <main class="watch-page">
+    <div class="player-notice" style="display:flex;align-items:center;gap:.6rem;margin:0 0 .85rem;padding:.65rem 1rem;background:#141625;border:1px solid rgba(255,193,7,.25);border-radius:.6rem;color:#e8e8f0;font-size:.9rem;line-height:1.4">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc107" stroke-width="2" style="flex:0 0 auto" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>For best experience, use <strong>uBlock Origin</strong> or <strong>Brave Browser</strong></span>
+    </div>
+    <div id="player-box"><p class="loading">Loading player...</p></div>
+  </main>
+
+  <footer class="footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      const box = document.getElementById("player-box");
+      const params = new URLSearchParams(location.search);
+      const token = params.get("t");
+
+      function fail(msg) {
+        box.innerHTML =
+          '<div class="empty" style="padding:2.5rem 1rem">' +
+          "<p><strong>" + msg + "</strong></p>" +
+          "<p>Please go back and click <strong>Watch Now</strong> again.</p>" +
+          '<p style="margin-top:1rem"><a class="cta-red" href="/home">Back to Home</a></p>' +
+          "</div>";
+      }
+
+      if (!token || params.get("id")) {
+        fail("This watch link is invalid or expired.");
+        try { history.replaceState(null, "", "/player"); } catch (e) {}
+        return;
+      }
+
+      const ticket = consumePlayTicket(token);
+      try { history.replaceState(null, "", "/player"); } catch (e) {}
+
+      if (!ticket) {
+        fail("This watch link was already used or expired.");
+        return;
+      }
+
+      const id = ticket.id;
+      const type = ticket.type === "tv" ? "tv" : "movie";
+      let title = ticket.title || "Title";
+      let imdb = ticket.imdb || "";
+      let season = ticket.season || "1";
+      let episode = ticket.episode || "1";
+      let overview = "";
+      let similar = [];
+      let seasonsData = [];
+      let seasonsMeta = [];
+      let cachedServers = null;
+      let cachedServerKey = "";
+      let embedNonce = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+      function bumpEmbedNonce() {
+        embedNonce = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        cachedServers = null;
+        cachedServerKey = "";
+      }
+
+      const useRedflixUi = typeof USE_REDFLIX_SERVER_UI !== "undefined" && USE_REDFLIX_SERVER_UI;
+
+      function defaultServerIndex(servers) {
+        if (!useRedflixUi) return 0;
+        const want = typeof REDFLIX_DEFAULT_SERVER_ID !== "undefined" ? REDFLIX_DEFAULT_SERVER_ID : "primary";
+        const i = servers.findIndex(function (s) {
+          return s.id === want;
+        });
+        return i >= 0 ? i : 0;
+      }
+
+      let activeServer = 0;
+
+      function embedOpts() {
+        return {
+          type: type,
+          tmdbId: id,
+          imdbId: imdb,
+          season: season,
+          episode: episode,
+          nonce: embedNonce,
+        };
+      }
+
+      function serverCacheKey() {
+        return type + "|" + id + "|" + imdb + "|" + season + "|" + episode;
+      }
+
+      function getServers() {
+        const key = serverCacheKey();
+        if (cachedServers && cachedServerKey === key) return cachedServers;
+        cachedServerKey = key;
+        cachedServers = useRedflixUi ? getRedflixStyleServers(embedOpts()) : getEmbedServers(embedOpts());
+        return cachedServers;
+      }
+
+      function selectServer(idx) {
+        const list = getServers();
+        const next = list[idx];
+        if (!next) return;
+        activeServer = idx;
+        if (useRedflixUi) {
+          const trigger = document.getElementById("watch-server-trigger");
+          const label = trigger && trigger.querySelector(".watch-server-trigger-label");
+          if (label) label.textContent = next.name;
+          const listbox = document.getElementById("watch-server-listbox");
+          if (listbox) {
+            listbox.querySelectorAll(".watch-server-option").forEach(function (opt) {
+              const on = Number(opt.getAttribute("data-idx")) === idx;
+              opt.classList.toggle("is-selected", on);
+              opt.setAttribute("aria-selected", on ? "true" : "false");
+            });
+          }
+        } else {
+          box.querySelectorAll(".source-chip").forEach(function (b) {
+            const on = Number(b.getAttribute("data-idx")) === idx;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        const frame = document.getElementById("watchIframe");
+        if (frame) frame.src = next.url;
+      }
+
+      function bindWatchServerDropdown() {
+        const trigger = document.getElementById("watch-server-trigger");
+        const listbox = document.getElementById("watch-server-listbox");
+        if (!trigger || !listbox) return;
+
+        function closeMenu() {
+          listbox.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+
+        function openMenu() {
+          listbox.hidden = false;
+          trigger.setAttribute("aria-expanded", "true");
+        }
+
+        function onDocClick(e) {
+          if (listbox.hidden) return;
+          if (trigger.contains(e.target) || listbox.contains(e.target)) return;
+          closeMenu();
+          document.removeEventListener("click", onDocClick);
+        }
+
+        trigger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (listbox.hidden) {
+            openMenu();
+            setTimeout(function () {
+              document.addEventListener("click", onDocClick);
+            }, 0);
+          } else {
+            closeMenu();
+            document.removeEventListener("click", onDocClick);
+          }
+        });
+
+        listbox.querySelectorAll(".watch-server-option").forEach(function (opt) {
+          opt.addEventListener("click", function () {
+            const idx = Number(opt.getAttribute("data-idx"));
+            if (!Number.isFinite(idx)) return;
+            selectServer(idx);
+            closeMenu();
+          });
+        });
+
+        trigger.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openMenu();
+          }
+        });
+
+        document.addEventListener("keydown", function onKey(e) {
+          if (e.key === "Escape" && !listbox.hidden) closeMenu();
+        });
+      }
+
+      function render() {
+        const servers = getServers();
+        const safeIdx = Math.min(activeServer, Math.max(0, servers.length - 1));
+        activeServer = safeIdx;
+        const embedUrl = servers[safeIdx].url;
+        const typeLabel = type === "tv" ? "TV Series" : "Movie";
+        let sourcePanelHtml = "";
+        let playerOverlayHtml = "";
+        if (useRedflixUi) {
+          const cur = servers[safeIdx];
+          const options = servers
+            .map(function (s, i) {
+              const sel = i === safeIdx;
+              return (
+                '<li role="option" tabindex="-1" class="watch-server-option' +
+                (sel ? " is-selected" : "") +
+                '" data-idx="' +
+                i +
+                '" aria-selected="' +
+                sel +
+                '">' +
+                escapeHtml(s.name) +
+                "</li>"
+              );
+            })
+            .join("");
+          sourcePanelHtml = "";
+          playerOverlayHtml =
+            '<div class="watch-server-over-player">' +
+            '<div class="watch-server-root">' +
+            '<button type="button" class="watch-server-trigger" id="watch-server-trigger" aria-label="Change server" aria-haspopup="listbox" aria-expanded="false" aria-controls="watch-server-listbox">' +
+            '<span class="watch-server-trigger-label">' +
+            escapeHtml(cur.name) +
+            '</span><svg class="watch-server-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+            "</button>" +
+            '<ul class="watch-server-listbox" id="watch-server-listbox" role="listbox" hidden>' +
+            options +
+            "</ul></div></div>";
+        } else {
+          const serverChips = servers
+            .map(function (s, i) {
+              return (
+                '<button type="button" class="source-chip' +
+                (i === safeIdx ? " active" : "") +
+                '" data-idx="' +
+                i +
+                '" aria-pressed="' +
+                (i === safeIdx) +
+                '">' +
+                escapeHtml(s.name) +
+                "</button>"
+              );
+            })
+            .join("");
+          sourcePanelHtml =
+            '<div class="source-panel">' +
+            '<div class="label">Select server</div>' +
+            '<p class="source-help">If the current server does not work, switch using the buttons below.</p>' +
+            '<div class="source-chips" role="group" aria-label="Video sources">' +
+            serverChips +
+            "</div></div>";
+        }
+        let epControls = "";
+        if (type === "tv") {
+          const seasonOpts = (seasonsMeta.length ? seasonsMeta : seasonsData.length ? seasonsData : [{ season_number: 1, episodes: [] }])
+            .map(function (s) {
+              const sn = s.season_number;
+              return '<option value="' + sn + '"' + (String(sn) === String(season) ? " selected" : "") + ">Season " + sn + "</option>";
+            })
+            .join("");
+          const seasonObj = seasonsData.find(function (s) { return String(s.season_number) === String(season); }) || seasonsData[0];
+          const eps = (seasonObj && seasonObj.episodes) || [];
+          const epOpts = eps.length
+            ? eps.map(function (ep) {
+                return '<option value="' + ep.episode_number + '"' + (String(ep.episode_number) === String(episode) ? " selected" : "") + ">Episode " + ep.episode_number + (ep.name ? " - " + escapeHtml(ep.name) : "") + "</option>";
+              }).join("")
+            : '<option value="1">Episode 1</option>';
+          epControls = '<div class="ep-row"><select id="p-season">' + seasonOpts + '</select><select id="p-episode">' + epOpts + "</select></div>";
+        }
+const mini = similar
+          .map(function (it) {
+            const t = it.title || it.name || "Title";
+            const href = "/details?id=" + encodeURIComponent(it.id) + "&type=" + encodeURIComponent(it.title ? "movie" : "tv");
+            return '<a href="' + href + '"><img src="' + posterUrl(it.poster_path) + '" alt="' + escapeHtml(t) + '"></a>';
+          })
+          .join("");
+
+        box.innerHTML =
+          '<div class="watch-layout">' +
+            '<div class="watch-main">' +
+              '<div class="watch-toolbar" style="margin-bottom:0.65rem">' +
+                '<h1 class="watch-title">Watch ' + escapeHtml(title) + "</h1>" +
+                '<p style="margin:0.25rem 0 0;font-size:0.85rem;opacity:0.7">' + escapeHtml(typeLabel) + "</p>" +
+              "</div>" +
+              sourcePanelHtml +
+              '<div class="player-shell" id="playerShell">' +
+                '<div class="player-frame-wrap">' +
+                playerOverlayHtml +
+                '<div class="ratio"><iframe id="watchIframe" src="' + embedUrl + '" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>' +
+              "</div>" +
+              '<div class="watch-toolbar">' +
+                '<h2 class="watch-title" style="font-size:1rem">Now playing: ' + escapeHtml(title) + "</h2>" +
+                '<div class="watch-actions">' +
+                  '<a class="action-btn" href="/details?id=' + encodeURIComponent(id) + "&type=" + type + '">Details</a>' +
+                  '<button type="button" class="action-btn" id="btnShare">Share</button>' +
+                  '<button type="button" class="action-btn" id="btnTheatre">Theatre</button>' +
+                  '<a class="action-btn" href="/home">Home</a>' +
+                "</div>" +
+              "</div>" +
+              epControls +
+            "</div>" +
+            '<aside class="watch-side">' +
+              '<div class="side-card"><h2>Overview</h2><p>' + escapeHtml(overview || "No overview available.") + "</p></div>" +
+              (mini ? '<div class="side-card"><h2>More like this</h2><div class="mini-grid">' + mini + "</div></div>" : "") +
+            "</aside>" +
+          "</div>";
+
+        const seasonSel = document.getElementById("p-season");
+        const episodeSel = document.getElementById("p-episode");
+        if (seasonSel) {
+          seasonSel.addEventListener("change", function () {
+            season = seasonSel.value;
+            episode = "1";
+            activeServer = defaultServerIndex(getServers());
+            bumpEmbedNonce();
+            (async function () {
+              try {
+                seasonsData = [await tmdb("/tv/" + id + "/season/" + season)];
+              } catch (e) {
+                seasonsData = [{ season_number: Number(season) || 1, episodes: [] }];
+              }
+              render();
+            })();
+          });
+        }
+        if (episodeSel) {
+          episodeSel.addEventListener("change", function () {
+            episode = episodeSel.value;
+            activeServer = defaultServerIndex(getServers());
+            bumpEmbedNonce();
+            render();
+          });
+        }
+
+        if (useRedflixUi) bindWatchServerDropdown();
+        else {
+          box.querySelectorAll(".source-chip").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const idx = Number(btn.getAttribute("data-idx"));
+              if (!Number.isFinite(idx)) return;
+              selectServer(idx);
+            });
+          });
+        }
+
+const shareBtn = document.getElementById("btnShare");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", async function () {
+            const shareUrl = location.origin + "/details?id=" + encodeURIComponent(id) + "&type=" + type;
+            try {
+              if (navigator.share) await navigator.share({ title: title, url: shareUrl });
+              else {
+                await navigator.clipboard.writeText(shareUrl);
+                shareBtn.textContent = "Copied";
+                setTimeout(function () { shareBtn.textContent = "Share"; }, 1200);
+              }
+            } catch (e) {}
+          });
+        }
+
+        const theatreBtn = document.getElementById("btnTheatre");
+        if (theatreBtn) {
+          theatreBtn.addEventListener("click", function () {
+            document.body.classList.toggle("theatre-mode");
+            theatreBtn.textContent = document.body.classList.contains("theatre-mode") ? "Exit" : "Theatre";
+          });
+        }
+      }
+
+      activeServer = defaultServerIndex(useRedflixUi ? getRedflixStyleServers(embedOpts()) : getEmbedServers(embedOpts()));
+      render();
+
+      (async function loadExtra() {
+        try {
+          const details = await tmdb("/" + type + "/" + id);
+          title = title || details.title || details.name || "Title";
+          overview = details.overview || "";
+          const jobs = [];
+          if (!imdb) {
+            jobs.push(
+              tmdb("/" + type + "/" + id + "/external_ids")
+                .then(function (ext) { imdb = ext.imdb_id || ""; })
+                .catch(function () {})
+            );
+          }
+          if (type === "tv") {
+            seasonsMeta = (details.seasons || []).filter(function (s) { return s.season_number > 0; });
+            jobs.push(
+              tmdb("/tv/" + id + "/season/" + season)
+                .then(function (sd) { seasonsData = [sd]; })
+                .catch(function () { seasonsData = [{ season_number: Number(season) || 1, episodes: [] }]; })
+            );
+          }
+          await Promise.all(jobs);
+          bumpEmbedNonce();
+          const sim = await tmdb("/" + type + "/" + id + "/similar").catch(function () { return {}; });
+          similar = (sim.results || []).slice(0, 6);
+          const siteTitle = document.title.split(" - ")[0] || "Watch";
+          document.title = siteTitle + " - Watch " + title;
+          render();
+        } catch (e) {
+          console.error(e);
+        }
+      })();
+    });
+  </script>
+<script src="/js/direct-link.js" defer></script></body>
+</html>

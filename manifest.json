@@ -1,0 +1,26 @@
+{
+  "name": "CineHD - Watch Free Movies & TV Shows Online in 4K",
+  "short_name": "CineHD",
+  "description": "Stream thousands of HD and 4K UHD movies & trending TV shows free on CineHD with zero registration.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080a0f",
+  "theme_color": "#080a0f",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

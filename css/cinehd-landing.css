@@ -1,0 +1,243 @@
+.cinehd-landing {
+  --bg: #07070c;
+  --bg-elev: #111118;
+  --accent: #e50914;
+  --accent-soft: #ff4d57;
+  --gold: #f5c518;
+  --text: #f5f5f7;
+  --muted: rgba(245, 245, 247, 0.72);
+  --line: rgba(255, 255, 255, 0.1);
+  --max: 80rem;
+  --content: 72rem;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.cinehd-landing,
+.cinehd-landing * {
+  box-sizing: border-box;
+}
+
+.cinehd-landing {
+  margin: 0;
+  font-family: var(--font);
+  background: radial-gradient(ellipse 100% 80% at 50% -20%, rgba(229, 9, 20, 0.22), transparent 50%), var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+.cinehd-landing a {
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+
+.cinehd-landing a:hover {
+  color: #fff;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(7, 7, 12, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.main-nav {
+  display: none;
+  gap: 1.25rem;
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.main-nav a {
+  color: var(--muted);
+}
+
+.main-nav a:hover {
+  color: #fff;
+}
+
+.hero {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 2.5rem 1rem 2rem;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(245, 197, 24, 0.15);
+  border: 1px solid rgba(245, 197, 24, 0.35);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  font-weight: 800;
+}
+
+.hero-lead {
+  color: var(--muted);
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+  font-size: 1.05rem;
+}
+
+.hero-search {
+  display: flex;
+  max-width: 32rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+
+.hero-search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 0.85rem 1.1rem;
+  font-size: 1rem;
+}
+
+.hero-search button {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--accent);
+  color: #fff !important;
+  font-weight: 700;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+}
+
+.page-main {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.section {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+.section h3 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.section p,
+.section li {
+  color: var(--muted);
+}
+
+.section ul {
+  padding-left: 1.2rem;
+}
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.spotlight-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.1rem;
+}
+
+.spotlight-card strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.65rem;
+  background: rgba(17, 17, 24, 0.8);
+}
+
+.faq-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 900px) {
+  .main-nav {
+    display: flex;
+  }
+}

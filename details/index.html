@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Details â€“ CineHD</title>
+  <meta name="description" content="Movie and TV show details on CineHD.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://cine-hd.xyz/details/">
+  <meta property="og:type" content="video.movie">
+  <meta property="og:url" content="https://cine-hd.xyz/details/">
+  <meta property="og:title" content="Details â€“ CineHD">
+  <meta property="og:description" content="Movie and TV show details on CineHD.">
+  <meta property="og:image" content="https://cine-hd.xyz/assets/logo.png">
+  <meta property="og:site_name" content="CineHD">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Details â€“ CineHD">
+  <meta name="twitter:description" content="Movie and TV show details on CineHD.">
+  <meta name="twitter:image" content="https://cine-hd.xyz/assets/logo.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tailwind.min.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="dns-prefetch" href="https://api.themoviedb.org">
+  <link rel="dns-prefetch" href="https://image.tmdb.org">
+  <script src="/config.js"></script>
+  <script src="/js/play-ticket.js"></script>
+</head>
+<body class="bg-[#080a0f] text-white antialiased" data-page="details">
+  <div id="universal-header"></div>
+  <script src="/navbar.js?v=20261207"></script>
+
+  <div id="detail-container" class="max-w-[1700px] mx-auto px-4 sm:px-8 pt-6 pb-16">
+    <div class="loading-detail">
+      <div class="spinner"></div>
+      <p style="color:var(--foreground-secondary,#b3b3b3);font-size:1.1rem">Loading details...</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="/assets/logo.png" alt="CineHD">
+          </div>
+          <p class="footer-description">Watch movies and TV shows online free on CineHD. High quality streaming with a simple catalog.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4 class="footer-title">Menu</h4>
+            <ul class="footer-list">
+              <li><a href="/home" class="footer-link">Home</a></li>
+              <li><a href="/movies" class="footer-link">Movies</a></li>
+              <li><a href="/tv-shows" class="footer-link">TV Shows</a></li>
+              <li><a href="/top-rated" class="footer-link">Top Rated</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4 class="footer-title">Browse</h4>
+            <ul class="footer-list">
+              <li><a href="/movies" class="footer-link">Popular Movies</a></li>
+              <li><a href="/tv-shows" class="footer-link">Popular TV</a></li>
+              <li><a href="/search" class="footer-link">Search</a></li>
+              <li><a href="/" class="footer-link">About CineHD</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span data-year></span> CineHD - cine-hd.xyz</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+<script src="/js/direct-link.js" defer></script></body>
+</html>

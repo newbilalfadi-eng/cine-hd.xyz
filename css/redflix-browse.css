@@ -1,0 +1,414 @@
+/* Redflix-style browse / list / hub pages (NOT details, NOT home hero) */
+
+/* ===== Catalog navbar (list/hub/search/player — not home, not details) ===== */
+body:not([data-page="home"]):not([data-page="details"]) .navbar {
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .navbar.is-solid {
+  background: #0a0a0a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-container {
+  max-width: 1600px;
+  gap: 1rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .logo-image,
+body:not([data-page="home"]):not([data-page="details"]) .logo img {
+  height: 36px;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-link,
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-btn {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-link:hover,
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-btn:hover {
+  color: #fff;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-link.active,
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-btn.active {
+  color: var(--accent);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-search {
+  max-width: min(280px, 36vw);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.9rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-search button {
+  border-radius: 0.55rem;
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-panel {
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-heading {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-link {
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.5rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .nav-drop-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0a0a0a;
+}
+
+/* ===== Browse page header ===== */
+body:not([data-page="home"]):not([data-page="details"]):not([data-page="player"]) .page-header {
+  padding: calc(var(--nav-h) + 1.5rem) var(--pad-x) 1rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(255, 51, 51, 0.14), transparent 55%),
+    linear-gradient(180deg, #141414 0%, var(--background) 100%);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+body:not([data-page="home"]):not([data-page="details"]):not([data-page="player"]) .page-title {
+  font-size: clamp(1.65rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]):not([data-page="player"]) .page-subtitle {
+  color: var(--foreground-secondary);
+  font-size: 0.95rem;
+  max-width: 42rem;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+
+/* Hide duplicate page search when nav search exists (keep on /search) */
+body:not([data-page="search"]):not([data-page="home"]):not([data-page="details"]) .page-search {
+  display: none;
+}
+
+body[data-page="search"] .page-search {
+  display: flex;
+  max-width: min(100%, 36rem);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+body[data-page="search"] .page-search button {
+  border-radius: 0;
+  padding: 0 1.1rem;
+}
+
+/* ===== Filter / toolbar ===== */
+body:not([data-page="home"]):not([data-page="details"]) .content-section {
+  padding: 0.5rem 0 3rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .content-section .section-header {
+  width: min(100% - 2 * var(--pad-x), 1600px);
+  margin-inline: auto;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-start;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .browse-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  align-items: flex-end;
+  width: 100%;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .rf-discover-filters {
+  gap: 0.75rem 1rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .browse-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .browse-field > span,
+body:not([data-page="home"]):not([data-page="details"]) .browse-field-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .browse-field select {
+  min-width: 10.5rem;
+  min-height: 2.5rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .browse-field--action {
+  justify-content: flex-end;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .filter-reset-btn {
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .filter-reset-btn:hover {
+  background: rgba(255, 51, 51, 0.2);
+  border-color: rgba(255, 51, 51, 0.5);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .filter-buttons {
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .filter-btn,
+body:not([data-page="home"]):not([data-page="details"]) .chip {
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0.42rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .filter-btn:hover,
+body:not([data-page="home"]):not([data-page="details"]) .chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .filter-btn.active,
+body:not([data-page="home"]):not([data-page="details"]) .chip.active {
+  background: rgba(255, 51, 51, 0.22);
+  border-color: rgba(255, 51, 51, 0.55);
+  color: #fff;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) select,
+body:not([data-page="home"]):not([data-page="details"]) .browse-field select {
+  min-height: 2.35rem;
+  min-width: 9.5rem;
+  background: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.55rem;
+  color: #fff;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .page-info {
+  max-width: 1600px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+/* ===== Poster grid (Redflix: 2→6 cols) ===== */
+body:not([data-page="home"]):not([data-page="details"]) .content-section .movies-grid,
+body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-grid,
+body:not([data-page="home"]):not([data-page="details"]) #list-grid.movies-grid,
+body:not([data-page="home"]):not([data-page="details"]) #search-grid.movies-grid {
+  width: min(100% - 2 * var(--pad-x), 1600px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #list-grid.movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #search-grid.movies-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (min-width: 768px) {
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #list-grid.movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #search-grid.movies-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #list-grid.movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #search-grid.movies-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #list-grid.movies-grid,
+  body:not([data-page="home"]):not([data-page="details"]) #search-grid.movies-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-card {
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1a1a1a;
+  box-shadow: none;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-card:hover {
+  transform: translateY(-3px) scale(1.015);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-info {
+  padding: 0.55rem 0.6rem 0.7rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .content-section .movie-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ===== Pagination ===== */
+body:not([data-page="home"]):not([data-page="details"]) .pagination {
+  gap: 0.65rem;
+  margin-top: 2rem;
+  padding-inline: var(--pad-x);
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .page-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+  border-radius: 0.55rem;
+  min-width: 7.5rem;
+  font-weight: 700;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .page-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== Hub chip grids (genre/year/country/keyword/cast hubs) ===== */
+body[data-page="browse-hub"] #browse-links.filter-buttons,
+body[data-page="cast-or-hub"] #browse-links.filter-buttons,
+body[data-page="keyword-or-hub"] #browse-links.filter-buttons,
+body[data-page="cast-hub"] #browse-links.filter-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.55rem !important;
+  width: min(100% - 2 * var(--pad-x), 1600px) !important;
+  max-width: 1600px !important;
+  margin: 0 auto !important;
+  padding: 0.5rem 0 2rem;
+  flex-wrap: unset !important;
+}
+
+body[data-page="browse-hub"] #browse-links .filter-btn,
+body[data-page="cast-or-hub"] #browse-links .filter-btn,
+body[data-page="keyword-or-hub"] #browse-links .filter-btn,
+body[data-page="cast-hub"] #browse-links .filter-btn {
+  justify-content: center;
+  text-align: center;
+  min-height: 2.75rem;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cast person header */
+body[data-page="cast"] .page-header,
+body[data-page="cast-or-hub"] .page-header {
+  display: block;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.85rem;
+  width: min(100% - 2 * var(--pad-x), 1600px);
+  margin: 0 auto 2rem;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .cast-card {
+  text-align: center;
+  color: #fff;
+}
+
+body:not([data-page="home"]):not([data-page="details"]) .cast-photo {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #1a1a1a;
+}
+
+/* Mobile nav menu */
+@media (max-width: 900px) {
+  body:not([data-page="home"]):not([data-page="details"]) .nav-menu {
+    background: #0a0a0a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  body:not([data-page="home"]):not([data-page="details"]) .nav-search {
+    max-width: none;
+    width: 100%;
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* Player keeps its own redflix-pages.css — light browse nav polish only */
+body[data-page="player"] .nav-link,
+body[data-page="player"] .nav-drop-btn {
+  color: rgba(255, 255, 255, 0.88);
+}

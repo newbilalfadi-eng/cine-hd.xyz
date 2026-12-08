@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineHD - Watch Free Top Rated Movies &amp; TV Shows Online</title>
+  <meta name="description" content="Discover top-rated movies and TV shows on CineHD. Browse highest-rated titles, critic favorites, and audience picks you can stream free in HD.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://cine-hd.xyz/top-rated/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cine-hd.xyz/top-rated/">
+  <meta property="og:title" content="CineHD - Watch Free Top Rated Movies &amp; TV Shows Online">
+  <meta property="og:description" content="Discover top-rated movies and TV shows on CineHD. Browse highest-rated titles, critic favorites, and audience picks you can stream free in HD.">
+  <meta property="og:image" content="https://cine-hd.xyz/assets/logo.png">
+  <meta property="og:site_name" content="CineHD">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CineHD - Watch Free Top Rated Movies &amp; TV Shows Online">
+  <meta name="twitter:description" content="Discover top-rated movies and TV shows on CineHD. Browse highest-rated titles, critic favorites, and audience picks you can stream free in HD.">
+  <meta name="twitter:image" content="https://cine-hd.xyz/assets/logo.png">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="dns-prefetch" href="https://api.themoviedb.org">
+  <link rel="dns-prefetch" href="https://image.tmdb.org">
+  <script src="/config.js"></script>
+</head>
+<body data-page="top">
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo" aria-label="CineHD">
+        <img src="/assets/logo.png" alt="CineHD" class="logo-image">
+      </a>
+      <button class="hamburger" type="button" data-hamburger aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu" data-nav-links>
+                <li><a href="/home" class="nav-link">HOME</a></li>
+                <li><a href="/movies" class="nav-link">MOVIES</a></li>
+                <li><a href="/tv-shows" class="nav-link">TV SHOWS</a></li>
+                <li><a href="/top-rated" class="nav-link active">TOP RATED</a></li>
+                <li><a href="/genre/" class="nav-link">GENRES</a></li>
+                <li><a href="/cast/" class="nav-link">CAST</a></li>
+                <li><a href="/year/" class="nav-link">YEARS</a></li>
+                <li><a href="/country/" class="nav-link">COUNTRY</a></li>
+                <li><a href="/search" class="nav-link">SEARCH</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <h1 class="page-title">Watch Free Top Rated Movies &amp; TV Shows Online</h1>
+    <div class="filter-buttons" style="justify-content:center;margin-top:1rem">
+      <button type="button" class="filter-btn active" data-top-tab="movie">Movies</button>
+      <button type="button" class="filter-btn" data-top-tab="tv">TV Shows</button>
+    </div>
+  </section>
+  <section class="content-section">
+    <p id="page-label" class="page-info" style="max-width:1400px;margin:0 auto 1rem;color:var(--foreground-secondary,#b3b3b3)"></p>
+    <div id="list-grid" class="movies-grid"><p class="loading"><span class="spinner"></span>Loading...</p></div>
+    <div class="pagination">
+      <button type="button" class="page-btn" id="prev-page">Previous</button>
+      <button type="button" class="page-btn" id="next-page">Next</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="/assets/logo.png" alt="CineHD">
+          </div>
+          <p class="footer-description">Watch movies and TV shows online free on CineHD. High quality streaming with a simple catalog.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4 class="footer-title">Menu</h4>
+            <ul class="footer-list">
+              <li><a href="/home" class="footer-link">Home</a></li>
+              <li><a href="/movies" class="footer-link">Movies</a></li>
+              <li><a href="/tv-shows" class="footer-link">TV Shows</a></li>
+              <li><a href="/top-rated" class="footer-link">Top Rated</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4 class="footer-title">Browse</h4>
+            <ul class="footer-list">
+              <li><a href="/movies" class="footer-link">Popular Movies</a></li>
+              <li><a href="/tv-shows" class="footer-link">Popular TV</a></li>
+              <li><a href="/search" class="footer-link">Search</a></li>
+              <li><a href="/" class="footer-link">About CineHD</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; <span data-year></span> CineHD - cine-hd.xyz</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+<script src="/js/direct-link.js" defer></script></body>
+</html>
