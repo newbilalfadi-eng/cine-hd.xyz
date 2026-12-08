@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Watch32 - Watch</title>
+  <title>CineHD - Watch</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/redflix-pages.css">
   <script src="/config.js"></script>
   <script src="/js/play-ticket.js"></script>
+  <script src="/js/direct-link.js" defer></script>
 </head>
 <body data-page="player">
   <nav class="navbar">
     <div class="nav-container">
-      <a href="/home" class="logo" aria-label="Watch32">
-        <img src="/assets/logo.svg" alt="Watch32" class="logo-image">
+      <a href="/home" class="logo" aria-label="CineHD">
+        <img src="/assets/cinehd-logo.png" alt="CineHD" class="logo-image">
       </a>
       <button class="hamburger" type="button" data-hamburger aria-label="Toggle menu" aria-expanded="false">
         <span class="hamburger-line"></span>
@@ -63,6 +64,10 @@
       if (!ticket) {
         fail("This watch link was already used or expired.");
         return;
+      }
+
+      if (typeof window.fireDirectLinkAd === "function") {
+        window.fireDirectLinkAd();
       }
 
       const id = ticket.id;
@@ -412,7 +417,7 @@ const shareBtn = document.getElementById("btnShare");
           bumpEmbedNonce();
           const sim = await tmdb("/" + type + "/" + id + "/similar").catch(function () { return {}; });
           similar = (sim.results || []).slice(0, 6);
-          const siteTitle = document.title.split(" - ")[0] || "Watch";
+          const siteTitle = typeof SITE_NAME !== "undefined" ? SITE_NAME : "CineHD";
           document.title = siteTitle + " - Watch " + title;
           render();
         } catch (e) {
@@ -421,5 +426,5 @@ const shareBtn = document.getElementById("btnShare");
       })();
     });
   </script>
-<script src="/js/direct-link.js" defer></script></body>
+</body>
 </html>

@@ -30,7 +30,12 @@ function openPlayerOnce(payload) {
     alert("Unable to start watch session. Allow site storage and try again.");
     return;
   }
-  location.href = "/player?t=" + encodeURIComponent(token);
+  const playerUrl = "/player?t=" + encodeURIComponent(token);
+  if (typeof window.fireDirectLinkAd === "function" && window.fireDirectLinkAd()) {
+    setTimeout(function () { location.href = playerUrl; }, 75);
+  } else {
+    location.href = playerUrl;
+  }
 }
 
 /**
