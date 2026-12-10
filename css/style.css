@@ -1363,3 +1363,81 @@ select,
 .footer-description a.footer-link {
   color: var(--accent, #e50914);
 }
+
+/* MOBILE_LAYOUT_PATCH_v1 — header, hero, grids on small screens */
+@media (max-width: 767px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  .nav-container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    gap: 0.5rem;
+  }
+
+  .logo,
+  .logo-image,
+  .site-logo img {
+    max-width: min(42vw, 11rem);
+    height: auto;
+  }
+
+  .featured-hero {
+    min-height: 56svh !important;
+    padding-bottom: 1.5rem;
+  }
+
+  .featured-hero-content {
+    padding-bottom: 0.5rem;
+  }
+
+  .featured-hero-content h1,
+  .featured-hero-content .hero-title {
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem) !important;
+    line-height: 1.15;
+  }
+
+  .movies-grid:not(.row-track),
+  .tv-grid,
+  .cast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+
+  .row-track {
+    padding-bottom: 0.25rem;
+  }
+
+  .container,
+  #browse-links {
+    width: min(100% - 1.25rem, var(--max)) !important;
+  }
+
+  .footer-top {
+    gap: 1.5rem;
+  }
+
+  .detail-poster-container {
+    margin-inline: auto;
+  }
+
+  .watch-page,
+  .player-box,
+  #player-box {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .movies-grid:not(.row-track),
+  .tv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .nav-menu {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}

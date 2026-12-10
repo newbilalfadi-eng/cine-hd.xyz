@@ -674,3 +674,102 @@ body.theater-active #trailer-iframe {
   transform: translateX(-50%) translateY(0);
   pointer-events: auto;
 }
+
+/* MOBILE_LAYOUT_PATCH_v1 — aligned with cinehd.stream mobile UX */
+@media (max-width: 767px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  header.sticky > div {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    gap: 0.35rem !important;
+  }
+
+  header > div > a[href="/"],
+  header > div > div:last-child {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  header .tracking-tight span {
+    font-size: 1.05rem !important;
+  }
+
+  #nav-search-input {
+    width: 4.75rem !important;
+    min-width: 0 !important;
+    max-width: 38vw !important;
+    padding-right: 0.5rem !important;
+  }
+
+  #nav-search-input:focus {
+    width: 6.75rem !important;
+    max-width: 52vw !important;
+  }
+
+  .hero-billboard {
+    height: 58svh !important;
+    min-height: 300px;
+    max-height: 520px;
+  }
+
+  .hero-img-lcp {
+    object-position: 72% center;
+  }
+
+  .hero-vignette {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 10, 15, 0.25) 0%,
+      rgba(8, 10, 15, 0.88) 58%,
+      #080a0f 100%
+    ) !important;
+  }
+
+  #hero-movie-title {
+    font-size: 1.35rem !important;
+    line-height: 1.12 !important;
+  }
+
+  .chd-rank-num {
+    font-size: clamp(2.25rem, 13vw, 3.25rem) !important;
+    -webkit-text-stroke: 2px #334155 !important;
+  }
+
+  .chd-rank-num.double-digit {
+    letter-spacing: -5px !important;
+  }
+
+  .tab-switcher {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab-switcher::-webkit-scrollbar {
+    display: none;
+  }
+
+  #catalog-filter-form > .relative.flex-1 {
+    min-width: 0 !important;
+  }
+
+  section[aria-label*="Filters"] .grid.grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  header .tracking-tight .ml-1 {
+    margin-left: 0.15rem !important;
+    padding-left: 0.35rem !important;
+    padding-right: 0.35rem !important;
+  }
+
+  #nav-search-input {
+    width: 4rem !important;
+    max-width: 34vw !important;
+  }
+}

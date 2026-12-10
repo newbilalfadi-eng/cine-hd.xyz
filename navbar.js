@@ -53,7 +53,7 @@
             type="text" 
             id="nav-search-input" 
             placeholder="${isMovies ? 'Search movies...' : (isTV ? 'Search TV shows...' : 'Search movies & series...')}" 
-            class="pl-9 pr-3 sm:pr-8 py-1.5 sm:py-2 bg-[#111722] border border-amber-500/25 focus:border-amber-400 focus:bg-[#0c1017] rounded-full text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-400 w-32 sm:w-52 md:w-64 focus:w-44 sm:focus:w-72 transition-all shadow-inner"
+            class="pl-9 pr-3 sm:pr-8 py-1.5 sm:py-2 bg-[#111722] border border-amber-500/25 focus:border-amber-400 focus:bg-[#0c1017] rounded-full text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-400 w-[4.75rem] max-w-[38vw] sm:w-52 sm:max-w-none md:w-64 focus:w-[6.75rem] sm:focus:w-72 transition-all shadow-inner"
             aria-label="Search movies and series"
             autocomplete="off"
           />
