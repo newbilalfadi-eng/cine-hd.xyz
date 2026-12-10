@@ -1,0 +1,8 @@
+/* Local fonts only — no CDN */
+body.splash, body.splash #app {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body.splash .lp-h1, body.splash .lp-band-h {
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+#xlogo img { max-height: 42px; width: auto; }
