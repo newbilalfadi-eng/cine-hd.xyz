@@ -267,7 +267,7 @@
       ? window.getUnifiedRating(tv.id, tv.vote_average)
       : (tv.vote_average ? tv.vote_average.toFixed(1) : '7.0');
     const slug = slugify(title);
-    const streamUrl = `/details?id=${encodeURIComponent(tv.id)}&type=tv`;
+    const streamUrl = `/tv/${tv.id}/${slug}`;
 
     return `
       <a href="${streamUrl}" class="group relative flex flex-col bg-[#0c1017] hover:bg-[#111722] p-1.5 sm:p-2 rounded-2xl border border-amber-500/15 hover:border-amber-400/50 transition-all duration-300 transform hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(245,158,11,0.2)]">

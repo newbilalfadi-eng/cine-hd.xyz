@@ -209,10 +209,12 @@
     if (navInput) {
       try {
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('search')) {
+        if (urlParams.has('q')) {
+          navInput.value = urlParams.get('q');
+        } else if (urlParams.has('search')) {
           navInput.value = urlParams.get('search');
         }
-      } catch(e) {}
+      } catch (e) {}
 
       navInput.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') {
@@ -227,76 +229,26 @@
               const filterSearch = document.getElementById('filter-search');
               if (filterSearch) filterSearch.value = val;
               if (window.triggerSearch) window.triggerSearch();
-            } else if (isHome && window.openSearchModal) {
-              window.openSearchModal(val);
             } else {
-              window.location.href = '/movies?search=' + encodeURIComponent(val);
+              window.location.href = '/search?q=' + encodeURIComponent(val);
             }
           }
         }
       });
 
-      const syncModalSearch = (query) => {
-        const modal = document.getElementById('search-results-modal');
-        if (modal) {
-          if (modal.classList.contains('hidden')) modal.classList.remove('hidden');
-          const mInput = document.getElementById('modal-search-input');
-          const clearBtn = document.getElementById('modal-search-clear');
-          if (mInput) {
-            mInput.value = query;
-          }
-          if (clearBtn) {
-            clearBtn.classList.toggle('hidden', !query || query.trim().length === 0);
-          }
-          if (window.executeLiveSearch) {
-            window.executeLiveSearch(query.trim());
-          } else if (window.performLiveSearch) {
-            window.performLiveSearch(query.trim());
-          }
-          mInput?.focus();
-        }
-      };
-
-      if (isHome) {
-        navInput.addEventListener('click', function () {
-          const modal = document.getElementById('search-results-modal');
-          if (modal && modal.classList.contains('hidden')) {
-            modal.classList.remove('hidden');
-            const mInput = document.getElementById('modal-search-input');
-            if (mInput) {
-              mInput.value = navInput.value;
-              mInput.focus();
-              if (navInput.value.trim()) {
-                syncModalSearch(navInput.value);
-              }
+      navInput.addEventListener('paste', function () {
+        setTimeout(() => {
+          const val = navInput.value.trim();
+          if (isMovies || isTV) {
+            const filterSearch = document.getElementById('filter-search');
+            if (filterSearch) {
+              filterSearch.value = val;
+              filterSearch.dispatchEvent(new Event('input', { bubbles: true }));
             }
+            if (window.triggerSearch) window.triggerSearch();
           }
-        });
-
-        navInput.addEventListener('input', function () {
-          syncModalSearch(navInput.value);
-        });
-
-        navInput.addEventListener('paste', function () {
-          setTimeout(() => {
-            syncModalSearch(navInput.value);
-          }, 20);
-        });
-      } else {
-        navInput.addEventListener('paste', function () {
-          setTimeout(() => {
-            const val = navInput.value.trim();
-            if (isMovies || isTV) {
-              const filterSearch = document.getElementById('filter-search');
-              if (filterSearch) {
-                filterSearch.value = val;
-                filterSearch.dispatchEvent(new Event('input', { bubbles: true }));
-              }
-              if (window.triggerSearch) window.triggerSearch();
-            }
-          }, 20);
-        });
-      }
+        }, 20);
+      });
     }
   }
 

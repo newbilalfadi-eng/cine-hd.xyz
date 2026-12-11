@@ -5,4 +5,414 @@ body.splash, body.splash #app {
 body.splash .lp-h1, body.splash .lp-band-h {
   font-family: "Segoe UI", system-ui, sans-serif;
 }
-#xlogo img { max-height: 42px; width: auto; }
+#xlogo img { max-height: 44px; width: auto; }
+
+/* Hero polish — title + link cards only (no phone mockups) */
+body.splash .lp-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: auto !important;
+  padding-bottom: 2.75rem !important;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% -15%, rgba(1, 176, 70, 0.28), transparent 58%),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(1, 176, 70, 0.08), transparent 50%),
+    linear-gradient(180deg, #1f1d2e 0%, #1b1924 52%, #121018 100%);
+}
+body.splash .lp-hero .lp-phones,
+body.splash .lp-feat-phone {
+  display: none !important;
+}
+body.splash .lp-hero-grid {
+  grid-template-columns: 1fr !important;
+  justify-items: center;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 1.75rem;
+  padding-bottom: 0.5rem;
+  gap: 1.25rem !important;
+}
+body.splash .lp-hero-grid .lp-copy {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+}
+body.splash .lp-h1 {
+  max-width: 38rem;
+  line-height: 1.12;
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.65rem, 4.8vw, 2.65rem);
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+}
+body.splash .lp-g {
+  color: #01b046;
+}
+body.splash .lp-deck {
+  max-width: 40rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.68;
+  font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+  margin-bottom: 0.5rem;
+}
+
+/* Center hero CTA (same idea as other site landings) */
+.lp-hero-cta {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 1.5rem;
+}
+.lp-hero-main-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: #01b046;
+  color: #fff;
+  border: 2px solid #01b046;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-align: center;
+  max-width: min(100%, 420px);
+  box-shadow: 0 8px 28px rgba(1, 176, 70, 0.35);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.lp-hero-main-btn:hover {
+  background: #019a3e;
+  border-color: #019a3e;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(1, 176, 70, 0.45);
+}
+
+body.splash .lp-cards {
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+body.splash .lp-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+body.splash .lp-card:hover {
+  border-color: rgba(1, 176, 70, 0.5);
+  background: linear-gradient(135deg, rgba(1, 176, 70, 0.12), rgba(1, 176, 70, 0.04));
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+body.splash .lp-feat-grid {
+  grid-template-columns: 1fr !important;
+  max-width: 48rem;
+  gap: 2rem !important;
+}
+@media (min-width: 992px) {
+  body.splash .lp-feat-grid {
+    grid-template-columns: 1fr 1fr !important;
+    max-width: 56rem;
+  }
+}
+
+/* Guide body readability */
+body.splash .mx-narrow {
+  max-width: 46rem;
+}
+body.splash .mx-main h2 {
+  margin-top: 2.25rem;
+  letter-spacing: -0.02em;
+}
+body.splash .mx-main p,
+body.splash .lp-feat p {
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.7;
+}
+body.splash .lp-band-h {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+body.splash .mx-cards > div {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 1.1rem 1.15rem;
+}
+body.splash .mw-buttons .btn-primary {
+  border-radius: 999px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+body.splash #xfooter .ulclear {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.25rem;
+}
+
+/* Landing mobile menu (Alpine sidebar removed) */
+@media (max-width: 780px) {
+  body.splash #xheader {
+    z-index: 300;
+  }
+  body.splash #xheader_browser {
+    display: block !important;
+    flex-shrink: 0;
+    margin-left: 0;
+  }
+  body.splash #xheader_menu {
+    display: none;
+    margin-left: 0;
+  }
+  body.splash.lp-nav-open {
+    overflow: hidden;
+  }
+  body.splash.lp-nav-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 250;
+  }
+  body.splash.lp-nav-open #xheader_menu {
+    display: block;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    background: #111;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 260;
+    padding: 8px 16px 16px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+  body.splash.lp-nav-open #xheader_menu .header_menu-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  body.splash.lp-nav-open #xheader_menu .header_menu-list a {
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 15px;
+  }
+}
+
+/* Header search + full-page overlay (guide landing) */
+body.splash #xheader > .container {
+  flex-wrap: nowrap;
+}
+body.splash .lp-header-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  margin-left: 8px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+body.splash .lp-header-search-toggle:hover {
+  color: #01b046;
+}
+body.splash .lp-ic-gold {
+  color: #f5c842;
+  background: rgba(245, 200, 66, 0.14);
+}
+body.splash .lp-ic-teal {
+  color: #4be08a;
+  background: rgba(75, 224, 138, 0.12);
+}
+body.splash.lp-search-expanded {
+  overflow: hidden;
+}
+body.splash .lp-search-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: #08140f;
+  overflow-y: auto;
+  padding: 16px;
+}
+body.splash .lp-search-overlay[aria-hidden="false"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+body.splash .lp-search-overlay-close {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 410;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.splash .lp-search-overlay-inner.header-home-fix {
+  background: transparent;
+  width: 100%;
+  max-width: 980px;
+  height: auto;
+  margin: 0 auto;
+  padding: 1.5rem 0 2.5rem;
+  text-align: center;
+}
+body.splash .lp-search-overlay-inner .header-home-add {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 980px;
+  display: block;
+}
+body.splash .lp-search-overlay-inner .sht-heading {
+  display: block !important;
+  color: #fff;
+  font-size: clamp(1.35rem, 4.5vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.35rem !important;
+  line-height: 1.25;
+}
+body.splash .lp-search-overlay-inner #search-home {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  display: block;
+}
+body.splash .lp-search-overlay-inner #search-home .search-content {
+  margin-right: 0 !important;
+  bottom: 0 !important;
+  position: relative;
+  width: 100%;
+}
+body.splash .lp-search-overlay-inner #search-home .search-content .search-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f1f3f5;
+  pointer-events: none;
+}
+body.splash .lp-search-overlay-inner #search-home .search-content .btn-primary-submit {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #01b046;
+  border: 0;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+body.splash .lp-search-overlay-inner #search-home .search-content input.search-input {
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 4.25rem 0 3.25rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #f1f3f5;
+  background: #11261f;
+  border: none;
+  border-radius: 999px;
+  box-sizing: border-box;
+}
+body.splash .lp-search-overlay-inner #search-home .search-content input.search-input:focus {
+  outline: 2px solid #01b046;
+  outline-offset: 2px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+@media (min-width: 768px) {
+  body.splash .lp-search-overlay-inner #search-home .search-content .search-icon,
+  body.splash .lp-search-overlay-inner #search-home .search-content .btn-primary-submit {
+    width: 70px;
+    height: 70px;
+  }
+  body.splash .lp-search-overlay-inner #search-home .search-content input.search-input {
+    height: 70px;
+    padding-left: 4.5rem;
+    padding-right: 5rem;
+    font-size: 1.65rem;
+  }
+}
+body.splash .lp-card.lp-search input.search-input {
+  cursor: pointer;
+}
+body.splash .lp-hero-cta {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+body.splash .lp-hero > .container.lp-hero-grid {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (max-width: 780px) {
+  body.splash #xheader_menu {
+    order: 4;
+  }
+  body.splash .lp-header-search-toggle {
+    margin-left: auto;
+    order: 3;
+  }
+  body.splash #xheader_browser {
+    order: 2;
+  }
+  body.splash #xlogo {
+    order: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  body.splash .lp-h1 {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+  body.splash .lp-hero-main-btn {
+    width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    font-size: 14px;
+  }
+  body.splash .lp-cards {
+    max-width: 100%;
+  }
+  body.splash #xheader > .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  body.splash .lp-hero-grid {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
