@@ -31,3 +31,6 @@
 /keyword-18 /keyword-18/ 301
 /keyword-19 /keyword-19/ 301
 /network /network/ 301
+/movies/:id/:slug /details?id=:id&type=movie 302
+/movie/:id/:slug /details?id=:id&type=movie 302
+/tv/:id/:slug /details?id=:id&type=tv 302
