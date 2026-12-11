@@ -373,7 +373,7 @@
   // Register CineHD PWA Service Worker (Zero-Overhead v2)
   if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js?v=2', { scope: '/' }).catch(function () {});
+      navigator.serviceWorker.register('/sw.js?v=12474083', { scope: '/' }).catch(function () {});
     });
   }
 })();

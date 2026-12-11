@@ -105,6 +105,11 @@ document.querySelectorAll('form[data-lp-search]').forEach(function (f) {
 });
 var menuBtn = document.getElementById('xheader_browser');
 if (menuBtn) menuBtn.style.display = 'none';
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js?v=12474083', { scope: '/' }).catch(function () {});
+  });
+}
 </script>
 <script src="/js/direct-link.js" defer></script>
 </body>

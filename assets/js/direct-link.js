@@ -2,7 +2,7 @@
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-  var ADESTRA_URL = 'https://www.effectivecpmnetwork.com/xr51ew53d?key=a8713094b1ebbac17b38ec331957c4d9';
+  var ADESTRA_URL = 'https://directyp.org/4/bbb512d5b3181ed66f28f7e9cfc4a11f';
   var MONTAGE_URL = 'https://omg10.com/4/11526014';
   var MAX_ADS = 4;
   var MAX_PER_NETWORK = 2;
