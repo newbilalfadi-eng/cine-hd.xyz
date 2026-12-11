@@ -6,7 +6,6 @@
   const isMovies = currentPath.includes('/movies') || currentPath.includes('/movie/');
   const isTV = currentPath.includes('/tv-shows') || currentPath.includes('/tv/');
   const isApp = currentPath.includes('/app') || currentPath.includes('/apk');
-  const isBlog = currentPath === '/blog' || currentPath.startsWith('/blog/');
   const isHome = currentPath === '/home' || currentPath === '/home/' || currentPath.endsWith('/home/index.html') || (currentPath.endsWith('/index.html') && !currentPath.includes('/movies') && !currentPath.includes('/tv-shows')) || currentPath === '';
 
   const navbarHTML = `
@@ -33,7 +32,6 @@
         <a href="/home/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isHome ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Home</a>
         <a href="/movies" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isMovies ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Movies</a>
         <a href="/tv-shows" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isTV ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">TV Shows</a>
-        <a href="/blog/" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all ${isBlog ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">Blog</a>
         <a href="/home/#row-top10" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all">Top 10</a>
         <a href="/app" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5 ${isApp ? 'text-amber-400 bg-amber-400/10' : 'text-slate-300 hover:text-white hover:bg-white/5'}">
           <span>CineHD App</span>

@@ -62,10 +62,7 @@
       clean = clean.slice(0, -5);
     }
 
-    // Strip trailing slashes on non-root routes (e.g. /movies/ -> /movies)
-    if (clean.length > 1 && clean.endsWith('/')) {
-      clean = clean.slice(0, -1);
-    }
+    // Keep trailing slashes — matches _redirects and <link rel="canonical"> (e.g. /home/).
 
     if (clean !== path && window.history && window.history.replaceState) {
       window.history.replaceState(null, '', clean + window.location.search + window.location.hash);
